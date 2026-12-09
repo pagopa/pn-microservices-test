@@ -13,9 +13,25 @@
 		<spring.boot-version>3.2.0</spring.boot-version>
 		<open.api.version>develop</open.api.version>
 		<open.api>3.0.3</open.api>
+		<netty.version>4.1.137.Final</netty.version>
+		<jackson.version>2.18.11</jackson.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
+			<dependency>
+				<groupId>io.netty</groupId>
+				<artifactId>netty-bom</artifactId>
+				<version>${netty.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.fasterxml.jackson</groupId>
+				<artifactId>jackson-bom</artifactId>
+				<version>${jackson.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 			<dependency>
 				<groupId>io.cucumber</groupId>
 				<artifactId>cucumber-bom</artifactId>
@@ -50,19 +66,14 @@
 			<version>4.0.1</version>
 		</dependency>
 		<dependency>
-			<groupId>org.apache.cxf.systests</groupId>
-			<artifactId>cxf-systests-transport-hc5</artifactId>
-			<version>4.0.0</version>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.amazonaws</groupId>
-			<artifactId>amazon-kinesis-client</artifactId>
-			<version>1.14.10</version>
-		</dependency>
-		<dependency>
-			<groupId>com.amazonaws</groupId>
-			<artifactId>dynamodb-streams-kinesis-adapter</artifactId>
-			<version>1.6.0</version>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>6.0.0</version>
+			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>io.swagger</groupId>

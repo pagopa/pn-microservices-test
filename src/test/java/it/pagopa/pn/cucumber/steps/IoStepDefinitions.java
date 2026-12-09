@@ -215,8 +215,8 @@ public class IoStepDefinitions {
         body.put("requestId", sentRequestId);
         this.sentFirstFileKey = "PN_AAR-10b382bdd1a74bfb863918949e8f54f9.pdf";
         body.put("attachments", java.util.List.of(
-                java.util.Map.of("id", "att-001", "fileKey", sentFirstFileKey),
-                java.util.Map.of("id", "att-002", "fileKey", "PN_NOTIFICATION_ATTACHMENTS-test-doc2.pdf")
+                java.util.Map.of("id", "att-001", "fileKey", sentFirstFileKey, "name", "avviso.pdf"),
+                java.util.Map.of("id", "att-002", "fileKey", "PN_NOTIFICATION_ATTACHMENTS-test-doc2.pdf", "name", "documento.pdf")
         ));
         MDC.put(MDC_CORR_ID_KEY, sentRequestId);
         IoMessageUtils.sendIoMessage(body, resolveCxId());
@@ -420,8 +420,8 @@ public class IoStepDefinitions {
     @And("la richiesta include allegati")
     public void requestIncludesAttachments() {
         this.requestBody.put("attachments", java.util.List.of(
-                java.util.Map.of("id", "att-001", "fileKey", "PN_AAR-10b382bdd1a74bfb863918949e8f54f9.pdf"),
-                java.util.Map.of("id", "att-002", "fileKey", "PN_NOTIFICATION_ATTACHMENTS-test-doc2.pdf")
+                java.util.Map.of("id", "att-001", "fileKey", "PN_AAR-10b382bdd1a74bfb863918949e8f54f9.pdf", "name", "avviso.pdf"),
+                java.util.Map.of("id", "att-002", "fileKey", "PN_NOTIFICATION_ATTACHMENTS-test-doc2.pdf", "name", "documento.pdf")
         ));
         log.info("Added 2 attachments to IO message request");
     }
@@ -430,6 +430,7 @@ public class IoStepDefinitions {
     public void requestIncludesAttachmentWithoutFileKey() {
         java.util.Map<String, Object> attachment = new java.util.HashMap<>();
         attachment.put("id", "att-001");
+        attachment.put("name", "avviso.pdf");
         this.requestBody.put("attachments", java.util.List.of(attachment));
         log.info("Added attachment without fileKey to IO message request");
     }
@@ -438,6 +439,7 @@ public class IoStepDefinitions {
     public void requestIncludesAttachmentWithoutId() {
         java.util.Map<String, Object> attachment = new java.util.HashMap<>();
         attachment.put("fileKey", "PN_AAR-10b382bdd1a74bfb863918949e8f54f9.pdf");
+        attachment.put("name", "avviso.pdf");
         this.requestBody.put("attachments", java.util.List.of(attachment));
         log.info("Added attachment without id to IO message request");
     }
@@ -445,7 +447,7 @@ public class IoStepDefinitions {
     @And("la richiesta include un allegato con fileKey senza estensione pdf")
     public void requestIncludesAttachmentWithNonPdfFileKey() {
         this.requestBody.put("attachments", java.util.List.of(
-                java.util.Map.of("id", "att-001", "fileKey", "PN_NOTIFICATION_ATTACHMENTS-test-doc-no-extension")
+                java.util.Map.of("id", "att-001", "fileKey", "PN_NOTIFICATION_ATTACHMENTS-test-doc-no-extension", "name", "avviso.pdf")
         ));
         log.info("Added attachment with non-pdf fileKey to IO message request");
     }
